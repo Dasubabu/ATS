@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATS Resume Checker | AI-Powered Analysis</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+    <div class="background-glow"></div>
+    
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="ph ph-read-cv-logo"></i>
+                <h1>SmartATS</h1>
+            </div>
+            <p class="subtitle">Optimize your resume for the jobs you want with AI precision.</p>
+        </header>
+
+        <main>
+            <div class="card input-section">
+                <form id="analyzeForm">
+                    <div class="form-group upload-area" id="dropZone">
+                        <input type="file" name="resume" id="resume" accept=".pdf" hidden required>
+                        <div class="upload-content">
+                            <i class="ph ph-cloud-arrow-up icon-upload"></i>
+                            <h3>Upload Resume (PDF)</h3>
+                            <p>Drag & drop or <span class="highlight">browse</span></p>
+                            <div id="fileName" class="file-name"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="job_description">Job Description</label>
+                        <textarea name="job_description" id="job_description" placeholder="Paste the job description here..." required></textarea>
+                    </div>
+
+                    <button type="submit" id="submitBtn">
+                        <span class="btn-text">Analyze Resume</span>
+                        <div class="loader hidden"></div>
+                    </button>
+                </form>
+            </div>
+
+            <div class="results-section hidden" id="resultsSection">
+                <div class="score-card">
+                    <div class="score-circle">
+                        <svg>
+                            <circle cx="70" cy="70" r="70"></circle>
+                            <circle cx="70" cy="70" r="70" id="scoreCircle"></circle>
+                        </svg>
+                        <div class="score-number">
+                            <span id="matchPercentage">0%</span>
+                            <small>Match</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="details-grid">
+                    <div class="card detail-card keywords">
+                        <h3><i class="ph ph-warning-circle"></i> Missing Keywords</h3>
+                        <ul id="missingKeywordsList"></ul>
+                    </div>
+                    
+                    <div class="card detail-card summary">
+                        <h3><i class="ph ph-file-text"></i> Profile Analysis</h3>
+                        <p id="profileSummary"></p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
